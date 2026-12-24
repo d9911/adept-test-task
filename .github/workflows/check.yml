@@ -15,8 +15,7 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 22
-          cache: npm
-      - run: npm ci
+      - run: npm install
       - name: Build, JavaScript syntax and local file references
         run: npm run check
       - name: Domain tests

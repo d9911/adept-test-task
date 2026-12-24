@@ -57,16 +57,18 @@
 ```bash
 git clone https://github.com/d9911/adept-test-task.git
 cd adept-test-task
-npm ci
-npm run dev
+make dev
 ```
+
+Команда проверяет Node.js, ставит пакеты, раз в сутки обновляет их и открывает сайт. Если сайт уже запущен, она просто откроет его. В Windows работает в командной строке, в PowerShell пишите `.\make dev`. Без make то же самое делает `npm start`.
 
 | | |
 |---|---|
-| `npm run dev` | сервер разработки |
-| `npm run build` | сборка в dist/ |
-| `npm run check` | сборка и проверка страницы |
-| `npm test` | тесты правил |
+| `make dev`    | сервер разработки |
+| `make build`    | сборка в dist/ |
+| `make check`    | сборка и проверка страницы |
+| `make test` | тесты правил |
+| `make update` | обновить пакеты сейчас |
 
 ## ⚙️ Как это работает
 
@@ -94,7 +96,8 @@ flowchart LR
 | <img alt="Web Storage" src="https://img.shields.io/badge/Web%20Storage-12806D?style=for-the-badge"> | запоминает тему и язык | [src/shared/storage.js](../src/shared/storage.js) |
 | <img alt="Schema.org" src="https://img.shields.io/badge/Schema.org-B3261E?style=for-the-badge"> | описывает страницу для поисковиков | [index.html](../index.html) |
 | <img alt="Node.js 22+" src="https://img.shields.io/badge/Node.js%2022%2B-5FA04E?style=for-the-badge&amp;logo=nodedotjs&amp;logoColor=white"> | запускает тесты встроенными средствами, без лишних библиотек | [src/features/directory/domain/directory-slice.test.js](../src/features/directory/domain/directory-slice.test.js) |
-| <img alt="npm" src="https://img.shields.io/badge/npm-CB3837?style=for-the-badge&amp;logo=npm&amp;logoColor=white"> | ставит точные версии из lock-файла | [package.json](../package.json) |
+| <img alt="npm" src="https://img.shields.io/badge/npm-CB3837?style=for-the-badge&amp;logo=npm&amp;logoColor=white"> | ставит пакеты; у прямых зависимостей точные версии | [package.json](../package.json) |
+| <img alt="Make" src="https://img.shields.io/badge/Make-A42E2B?style=for-the-badge&amp;logo=gnu&amp;logoColor=white"> | одна команда для macOS, Linux и Windows | [tools/run.mjs](../tools/run.mjs) |
 | <img alt="GitHub Actions" src="https://img.shields.io/badge/GitHub%20Actions-2088FF?style=for-the-badge&amp;logo=githubactions&amp;logoColor=white"> | собирает и проверяет каждый push, обновляет год | [.github/workflows](../.github/workflows) |
 | <img alt="Cloudflare" src="https://img.shields.io/badge/Cloudflare-F38020?style=for-the-badge&amp;logo=cloudflare&amp;logoColor=white"> | настройки публикации папки dist/ | [wrangler.jsonc](../wrangler.jsonc) |
 

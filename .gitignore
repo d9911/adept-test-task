@@ -18,3 +18,7 @@ Icon?
 
 # Local Wrangler cache
 .wrangler/
+
+# Lock files stay on the computer: package.json holds exact versions
+package-lock.json
+yarn.lock

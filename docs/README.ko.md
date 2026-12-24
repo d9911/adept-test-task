@@ -57,16 +57,18 @@ Node.js 22.12 이상이 필요합니다.
 ```bash
 git clone https://github.com/d9911/adept-test-task.git
 cd adept-test-task
-npm ci
-npm run dev
+make dev
 ```
+
+이 명령은 Node.js를 확인하고, 패키지를 설치해 하루에 한 번 갱신하고, 사이트를 엽니다. 이미 실행 중이면 열기만 합니다. Windows에서는 명령 프롬프트에서 작동하며 PowerShell에서는 `.\make dev`를 입력하세요. make가 없으면 `npm start`가 같은 일을 합니다.
 
 | | |
 |---|---|
-| `npm run dev` | 개발 서버 |
-| `npm run build` | dist/에 프로덕션 빌드 |
-| `npm run check` | 빌드 및 페이지 검사 |
-| `npm test` | 규칙 테스트 |
+| `make dev`    | 개발 서버 |
+| `make build`    | dist/에 프로덕션 빌드 |
+| `make check`    | 빌드 및 페이지 검사 |
+| `make test` | 규칙 테스트 |
+| `make update` | 패키지를 지금 갱신 |
 
 ## ⚙️ 작동 방식
 
@@ -94,7 +96,8 @@ flowchart LR
 | <img alt="Web Storage" src="https://img.shields.io/badge/Web%20Storage-12806D?style=for-the-badge"> | 테마와 언어를 기억합니다 | [src/shared/storage.js](../src/shared/storage.js) |
 | <img alt="Schema.org" src="https://img.shields.io/badge/Schema.org-B3261E?style=for-the-badge"> | 검색 엔진에 페이지를 설명합니다 | [index.html](../index.html) |
 | <img alt="Node.js 22+" src="https://img.shields.io/badge/Node.js%2022%2B-5FA04E?style=for-the-badge&amp;logo=nodedotjs&amp;logoColor=white"> | 다른 라이브러리 없이 내장 도구로 테스트합니다 | [src/features/directory/domain/directory-slice.test.js](../src/features/directory/domain/directory-slice.test.js) |
-| <img alt="npm" src="https://img.shields.io/badge/npm-CB3837?style=for-the-badge&amp;logo=npm&amp;logoColor=white"> | lock 파일의 정확한 버전을 설치합니다 | [package.json](../package.json) |
+| <img alt="npm" src="https://img.shields.io/badge/npm-CB3837?style=for-the-badge&amp;logo=npm&amp;logoColor=white"> | 패키지를 설치합니다. 직접 의존성은 정확한 버전입니다 | [package.json](../package.json) |
+| <img alt="Make" src="https://img.shields.io/badge/Make-A42E2B?style=for-the-badge&amp;logo=gnu&amp;logoColor=white"> | macOS, Linux, Windows에서 같은 명령 하나 | [tools/run.mjs](../tools/run.mjs) |
 | <img alt="GitHub Actions" src="https://img.shields.io/badge/GitHub%20Actions-2088FF?style=for-the-badge&amp;logo=githubactions&amp;logoColor=white"> | push마다 빌드하고 검사하며 연도를 갱신합니다 | [.github/workflows](../.github/workflows) |
 | <img alt="Cloudflare" src="https://img.shields.io/badge/Cloudflare-F38020?style=for-the-badge&amp;logo=cloudflare&amp;logoColor=white"> | dist/ 폴더를 게시하는 설정 | [wrangler.jsonc](../wrangler.jsonc) |
 

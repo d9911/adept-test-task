@@ -57,16 +57,18 @@ Il faut Node.js 22.12 ou plus récent.
 ```bash
 git clone https://github.com/d9911/adept-test-task.git
 cd adept-test-task
-npm ci
-npm run dev
+make dev
 ```
+
+La commande vérifie Node.js, installe les paquets, les met à jour une fois par jour et ouvre le site. S’il tourne déjà, elle l’ouvre simplement. Sous Windows, elle marche dans l’invite de commandes ; dans PowerShell, tapez `.\make dev`. Sans make, `npm start` fait la même chose.
 
 | | |
 |---|---|
-| `npm run dev` | serveur de développement |
-| `npm run build` | version de production dans dist/ |
-| `npm run check` | compilation et vérification de la page |
-| `npm test` | tests des règles |
+| `make dev`    | serveur de développement |
+| `make build`    | version de production dans dist/ |
+| `make check`    | compilation et vérification de la page |
+| `make test` | tests des règles |
+| `make update` | mettre à jour les paquets maintenant |
 
 ## ⚙️ Fonctionnement
 
@@ -94,7 +96,8 @@ flowchart LR
 | <img alt="Web Storage" src="https://img.shields.io/badge/Web%20Storage-12806D?style=for-the-badge"> | mémorise le thème et la langue | [src/shared/storage.js](../src/shared/storage.js) |
 | <img alt="Schema.org" src="https://img.shields.io/badge/Schema.org-B3261E?style=for-the-badge"> | décrit la page aux moteurs de recherche | [index.html](../index.html) |
 | <img alt="Node.js 22+" src="https://img.shields.io/badge/Node.js%2022%2B-5FA04E?style=for-the-badge&amp;logo=nodedotjs&amp;logoColor=white"> | lance les tests avec son outil intégré, sans autre bibliothèque | [src/features/directory/domain/directory-slice.test.js](../src/features/directory/domain/directory-slice.test.js) |
-| <img alt="npm" src="https://img.shields.io/badge/npm-CB3837?style=for-the-badge&amp;logo=npm&amp;logoColor=white"> | installe les versions exactes du fichier lock | [package.json](../package.json) |
+| <img alt="npm" src="https://img.shields.io/badge/npm-CB3837?style=for-the-badge&amp;logo=npm&amp;logoColor=white"> | installe les paquets ; les dépendances directes ont des versions exactes | [package.json](../package.json) |
+| <img alt="Make" src="https://img.shields.io/badge/Make-A42E2B?style=for-the-badge&amp;logo=gnu&amp;logoColor=white"> | une seule commande pour macOS, Linux et Windows | [tools/run.mjs](../tools/run.mjs) |
 | <img alt="GitHub Actions" src="https://img.shields.io/badge/GitHub%20Actions-2088FF?style=for-the-badge&amp;logo=githubactions&amp;logoColor=white"> | compile et vérifie chaque push, met à jour l’année | [.github/workflows](../.github/workflows) |
 | <img alt="Cloudflare" src="https://img.shields.io/badge/Cloudflare-F38020?style=for-the-badge&amp;logo=cloudflare&amp;logoColor=white"> | réglages pour publier le dossier dist/ | [wrangler.jsonc](../wrangler.jsonc) |
 

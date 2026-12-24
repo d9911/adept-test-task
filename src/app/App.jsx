@@ -5,6 +5,7 @@ import { directoryActions } from '../features/directory/domain/directory-slice.j
 import { Directory } from '../features/directory/ui/Directory.jsx';
 import { LanguageMenu } from '../features/language/LanguageMenu.jsx';
 import { createTranslation } from '../features/language/languages.js';
+import { Sky } from '../features/street/Sky.jsx';
 import { Street } from '../features/street/Street.jsx';
 import { ThemeToggle } from '../features/theme/ThemeToggle.jsx';
 import { TranslationContext } from '../shared/translation.js';
@@ -29,6 +30,7 @@ export function App({ initialLanguage }) {
     <TranslationContext value={translation}>
       <a className="skip-link" href="#tables">{t('skip')}</a>
       <div className="scene">
+        <Sky />
         <header className="top">
           <span className="top__name">{t('title')}</span>
           <LanguageMenu onChange={setLanguage} />

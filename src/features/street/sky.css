@@ -1,0 +1,68 @@
+.sky {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.sky__orb {
+  position: absolute;
+  top: 6.5rem;
+  right: 9%;
+  width: clamp(5rem, 11vw, 10rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--orb);
+}
+.cloud {
+  position: absolute;
+  animation: drift 24s ease-in-out infinite alternate;
+}
+.cloud__light {
+  fill: var(--cloud);
+}
+.cloud__shade {
+  fill: var(--cloud-shade);
+}
+.cloud--near {
+  top: 10.5rem;
+  right: 3.5%;
+  width: clamp(9rem, 15vw, 14rem);
+}
+.cloud--far {
+  top: 20.5rem;
+  right: 7%;
+  width: clamp(4rem, 7vw, 6.5rem);
+  animation-duration: 38s;
+  animation-direction: alternate-reverse;
+}
+.cloud--low {
+  top: 18rem;
+  right: 27%;
+  width: clamp(5rem, 9vw, 8rem);
+  animation-duration: 31s;
+}
+@keyframes drift {
+  from {
+    transform: translateX(-1.25rem);
+  }
+  to {
+    transform: translateX(1.25rem);
+  }
+}
+/* On a phone the headline takes the whole width, so the sun stands lower, right above the street. */
+@media (max-width: 860px) {
+  .sky__orb {
+    top: auto;
+    right: 1.5rem;
+    bottom: 26.5rem;
+  }
+  .cloud--near {
+    top: auto;
+    right: -0.5rem;
+    bottom: 26rem;
+    width: 6rem;
+  }
+  .cloud--far,
+  .cloud--low {
+    display: none;
+  }
+}

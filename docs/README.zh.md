@@ -57,16 +57,18 @@
 ```bash
 git clone https://github.com/d9911/adept-test-task.git
 cd adept-test-task
-npm ci
-npm run dev
+make dev
 ```
+
+该命令会检查 Node.js、安装依赖包、每天更新一次并打开网站。如果网站已在运行，就直接打开。在 Windows 的命令提示符中可直接使用，在 PowerShell 中输入 `.\make dev`。没有 make 时，`npm start` 效果相同。
 
 | | |
 |---|---|
-| `npm run dev` | 开发服务器 |
-| `npm run build` | 生产构建，输出到 dist/ |
-| `npm run check` | 构建并检查页面 |
-| `npm test` | 规则测试 |
+| `make dev`    | 开发服务器 |
+| `make build`    | 生产构建，输出到 dist/ |
+| `make check`    | 构建并检查页面 |
+| `make test` | 规则测试 |
+| `make update` | 立即更新依赖包 |
 
 ## ⚙️ 工作原理
 
@@ -94,7 +96,8 @@ flowchart LR
 | <img alt="Web Storage" src="https://img.shields.io/badge/Web%20Storage-12806D?style=for-the-badge"> | 记住主题和语言 | [src/shared/storage.js](../src/shared/storage.js) |
 | <img alt="Schema.org" src="https://img.shields.io/badge/Schema.org-B3261E?style=for-the-badge"> | 向搜索引擎描述页面 | [index.html](../index.html) |
 | <img alt="Node.js 22+" src="https://img.shields.io/badge/Node.js%2022%2B-5FA04E?style=for-the-badge&amp;logo=nodedotjs&amp;logoColor=white"> | 用内置工具运行测试，无需其他库 | [src/features/directory/domain/directory-slice.test.js](../src/features/directory/domain/directory-slice.test.js) |
-| <img alt="npm" src="https://img.shields.io/badge/npm-CB3837?style=for-the-badge&amp;logo=npm&amp;logoColor=white"> | 按 lock 文件安装精确版本 | [package.json](../package.json) |
+| <img alt="npm" src="https://img.shields.io/badge/npm-CB3837?style=for-the-badge&amp;logo=npm&amp;logoColor=white"> | 安装依赖包；直接依赖使用精确版本 | [package.json](../package.json) |
+| <img alt="Make" src="https://img.shields.io/badge/Make-A42E2B?style=for-the-badge&amp;logo=gnu&amp;logoColor=white"> | macOS、Linux 和 Windows 通用的一条命令 | [tools/run.mjs](../tools/run.mjs) |
 | <img alt="GitHub Actions" src="https://img.shields.io/badge/GitHub%20Actions-2088FF?style=for-the-badge&amp;logo=githubactions&amp;logoColor=white"> | 每次 push 都构建并检查，更新年份 | [.github/workflows](../.github/workflows) |
 | <img alt="Cloudflare" src="https://img.shields.io/badge/Cloudflare-F38020?style=for-the-badge&amp;logo=cloudflare&amp;logoColor=white"> | 发布 dist/ 文件夹的设置 | [wrangler.jsonc](../wrangler.jsonc) |
 

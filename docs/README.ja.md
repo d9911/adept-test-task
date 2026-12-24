@@ -57,16 +57,18 @@ Node.js 22.12 以降が必要です。
 ```bash
 git clone https://github.com/d9911/adept-test-task.git
 cd adept-test-task
-npm ci
-npm run dev
+make dev
 ```
+
+このコマンドは Node.js を確認し、パッケージを導入して1日1回更新し、サイトを開きます。すでに起動していれば、開くだけです。Windows ではコマンドプロンプトで動き、PowerShell では `.\make dev` と入力します。make がない場合は `npm start` で同じことができます。
 
 | | |
 |---|---|
-| `npm run dev` | 開発サーバー |
-| `npm run build` | dist/ への本番ビルド |
-| `npm run check` | ビルドとページの確認 |
-| `npm test` | ルールのテスト |
+| `make dev`    | 開発サーバー |
+| `make build`    | dist/ への本番ビルド |
+| `make check`    | ビルドとページの確認 |
+| `make test` | ルールのテスト |
+| `make update` | パッケージを今すぐ更新 |
 
 ## ⚙️ しくみ
 
@@ -94,7 +96,8 @@ flowchart LR
 | <img alt="Web Storage" src="https://img.shields.io/badge/Web%20Storage-12806D?style=for-the-badge"> | テーマと言語を記憶 | [src/shared/storage.js](../src/shared/storage.js) |
 | <img alt="Schema.org" src="https://img.shields.io/badge/Schema.org-B3261E?style=for-the-badge"> | 検索エンジンにページを説明 | [index.html](../index.html) |
 | <img alt="Node.js 22+" src="https://img.shields.io/badge/Node.js%2022%2B-5FA04E?style=for-the-badge&amp;logo=nodedotjs&amp;logoColor=white"> | 追加ライブラリなしで標準機能のテストを実行 | [src/features/directory/domain/directory-slice.test.js](../src/features/directory/domain/directory-slice.test.js) |
-| <img alt="npm" src="https://img.shields.io/badge/npm-CB3837?style=for-the-badge&amp;logo=npm&amp;logoColor=white"> | lock ファイルの正確なバージョンを導入 | [package.json](../package.json) |
+| <img alt="npm" src="https://img.shields.io/badge/npm-CB3837?style=for-the-badge&amp;logo=npm&amp;logoColor=white"> | パッケージを導入（直接の依存は正確なバージョン） | [package.json](../package.json) |
+| <img alt="Make" src="https://img.shields.io/badge/Make-A42E2B?style=for-the-badge&amp;logo=gnu&amp;logoColor=white"> | macOS、Linux、Windows 共通のコマンド | [tools/run.mjs](../tools/run.mjs) |
 | <img alt="GitHub Actions" src="https://img.shields.io/badge/GitHub%20Actions-2088FF?style=for-the-badge&amp;logo=githubactions&amp;logoColor=white"> | push ごとにビルドと確認、年の更新 | [.github/workflows](../.github/workflows) |
 | <img alt="Cloudflare" src="https://img.shields.io/badge/Cloudflare-F38020?style=for-the-badge&amp;logo=cloudflare&amp;logoColor=white"> | dist/ を公開するための設定 | [wrangler.jsonc](../wrangler.jsonc) |
 

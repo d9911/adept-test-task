@@ -28,6 +28,14 @@ Selection looks like light: a selected row is lit in the same yellow as a window
 - The colour, the roof and the number of columns come from a hash of the record id, so a record always keeps its house.
 - 3 to 5 columns, up to 11 floors. Windows fill from the ground up. Unlit windows appear only on the top floor.
 
+## Sky
+
+- One flat sun or moon and three flat clouds: round puffs on a flat base and a soft wave of a second tone inside the outline. The biggest cloud covers only the lower edge of the sun.
+
+## Language menu
+
+- Two columns in a panel with a 2px ink outline. Every language has a small window with its code; the window of the chosen one is lit.
+
 ## Typography
 
 - Unbounded for the headline and section titles, Onest for everything else. Both are SIL OFL with Latin and Cyrillic; host them with the project.
@@ -43,7 +51,8 @@ Selection looks like light: a selected row is lit in the same yellow as a window
 ## Motion
 
 - Once on load the houses rise out of the road one after another, 70ms apart, 0.7s each with a small overshoot.
-- A new record rises the same way. A house under the pointer stretches by 3.5%. Nothing else moves by itself.
+- A new record rises the same way. A house under the pointer stretches by 3.5%.
+- Three clouds drift 2.5rem there and back in 24 to 38 seconds. Nothing else moves by itself.
 
 ## Accessibility
 

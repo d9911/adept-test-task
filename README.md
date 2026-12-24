@@ -57,16 +57,18 @@ You need Node.js 22.12 or later.
 ```bash
 git clone https://github.com/d9911/adept-test-task.git
 cd adept-test-task
-npm ci
-npm run dev
+make dev
 ```
+
+The command checks Node.js, installs the packages, refreshes them once a day and opens the site. If the site is already running, it only opens it. On Windows it works in Command Prompt; in PowerShell type `.\make dev`. Without make, `npm start` does the same.
 
 |                 |                             |
 | --------------- | --------------------------- |
-| `npm run dev`   | development server          |
-| `npm run build` | production build in dist/   |
-| `npm run check` | build and check of the page |
-| `npm test`      | tests of the rules          |
+| `make dev`      | development server          |
+| `make build`    | production build in dist/   |
+| `make check`    | build and check of the page |
+| `make test`     | tests of the rules          |
+| `make update`   | refresh the packages now    |
 
 ## ⚙️ How it works
 
@@ -94,7 +96,8 @@ flowchart LR
 | <img alt="Web Storage" src="https://img.shields.io/badge/Web%20Storage-12806D?style=for-the-badge">                                                  | remembers the theme and the language                             | [src/shared/storage.js](src/shared/storage.js)                                                                 |
 | <img alt="Schema.org" src="https://img.shields.io/badge/Schema.org-B3261E?style=for-the-badge">                                                      | describes the page to search engines                             | [index.html](index.html)                                                                                       |
 | <img alt="Node.js 22+" src="https://img.shields.io/badge/Node.js%2022%2B-5FA04E?style=for-the-badge&amp;logo=nodedotjs&amp;logoColor=white">         | runs the tests with its built-in runner, without extra libraries | [src/features/directory/domain/directory-slice.test.js](src/features/directory/domain/directory-slice.test.js) |
-| <img alt="npm" src="https://img.shields.io/badge/npm-CB3837?style=for-the-badge&amp;logo=npm&amp;logoColor=white">                                   | installs exact versions from the lock file                       | [package.json](package.json)                                                                                   |
+| <img alt="npm" src="https://img.shields.io/badge/npm-CB3837?style=for-the-badge&amp;logo=npm&amp;logoColor=white">                                   | installs the packages; the direct ones have exact versions       | [package.json](package.json)                                                                                   |
+| <img alt="Make" src="https://img.shields.io/badge/Make-A42E2B?style=for-the-badge&amp;logo=gnu&amp;logoColor=white">                                 | one command for macOS, Linux and Windows                         | [tools/run.mjs](tools/run.mjs)                                                                                 |
 | <img alt="GitHub Actions" src="https://img.shields.io/badge/GitHub%20Actions-2088FF?style=for-the-badge&amp;logo=githubactions&amp;logoColor=white"> | builds and checks every push, updates the year                   | [.github/workflows](.github/workflows)                                                                         |
 | <img alt="Cloudflare" src="https://img.shields.io/badge/Cloudflare-F38020?style=for-the-badge&amp;logo=cloudflare&amp;logoColor=white">              | settings for publishing the dist/ folder                         | [wrangler.jsonc](wrangler.jsonc)                                                                               |
 

@@ -57,16 +57,18 @@
 ```bash
 git clone https://github.com/d9911/adept-test-task.git
 cd adept-test-task
-npm ci
-npm run dev
+make dev
 ```
+
+O comando verifica o Node.js, instala os pacotes, atualiza-os uma vez por dia e abre o site. Se ele já estiver rodando, apenas o abre. No Windows funciona no Prompt de Comando; no PowerShell digite `.\make dev`. Sem make, `npm start` faz o mesmo.
 
 | | |
 |---|---|
-| `npm run dev` | servidor de desenvolvimento |
-| `npm run build` | build de produção em dist/ |
-| `npm run check` | build e verificação da página |
-| `npm test` | testes das regras |
+| `make dev`    | servidor de desenvolvimento |
+| `make build`    | build de produção em dist/ |
+| `make check`    | build e verificação da página |
+| `make test` | testes das regras |
+| `make update` | atualizar os pacotes agora |
 
 ## ⚙️ Como funciona
 
@@ -94,7 +96,8 @@ flowchart LR
 | <img alt="Web Storage" src="https://img.shields.io/badge/Web%20Storage-12806D?style=for-the-badge"> | lembra o tema e o idioma | [src/shared/storage.js](../src/shared/storage.js) |
 | <img alt="Schema.org" src="https://img.shields.io/badge/Schema.org-B3261E?style=for-the-badge"> | descreve a página para os buscadores | [index.html](../index.html) |
 | <img alt="Node.js 22+" src="https://img.shields.io/badge/Node.js%2022%2B-5FA04E?style=for-the-badge&amp;logo=nodedotjs&amp;logoColor=white"> | roda os testes com o executor embutido, sem outras bibliotecas | [src/features/directory/domain/directory-slice.test.js](../src/features/directory/domain/directory-slice.test.js) |
-| <img alt="npm" src="https://img.shields.io/badge/npm-CB3837?style=for-the-badge&amp;logo=npm&amp;logoColor=white"> | instala as versões exatas do arquivo lock | [package.json](../package.json) |
+| <img alt="npm" src="https://img.shields.io/badge/npm-CB3837?style=for-the-badge&amp;logo=npm&amp;logoColor=white"> | instala os pacotes; os diretos têm versões exatas | [package.json](../package.json) |
+| <img alt="Make" src="https://img.shields.io/badge/Make-A42E2B?style=for-the-badge&amp;logo=gnu&amp;logoColor=white"> | um só comando para macOS, Linux e Windows | [tools/run.mjs](../tools/run.mjs) |
 | <img alt="GitHub Actions" src="https://img.shields.io/badge/GitHub%20Actions-2088FF?style=for-the-badge&amp;logo=githubactions&amp;logoColor=white"> | compila e verifica cada push, atualiza o ano | [.github/workflows](../.github/workflows) |
 | <img alt="Cloudflare" src="https://img.shields.io/badge/Cloudflare-F38020?style=for-the-badge&amp;logo=cloudflare&amp;logoColor=white"> | configurações para publicar a pasta dist/ | [wrangler.jsonc](../wrangler.jsonc) |
 

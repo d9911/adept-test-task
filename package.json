@@ -6,7 +6,8 @@
   "type": "module",
   "engines": { "node": ">=22.12.0" },
   "scripts": {
-    "dev": "vite",
+    "start": "node tools/run.mjs",
+    "dev": "node tools/run.mjs",
     "build": "vite build",
     "preview": "vite preview",
     "check": "vite build && node .github/scripts/check-site.mjs",
