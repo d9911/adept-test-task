@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Companies List: a street of companies and their people</title>
+    <meta
+      name="description"
+      content="Two editable tables with 10,000 companies and their employees, drawn as a street where every lit window is a person at work."
+    />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#6cc4f5" />
+    <link rel="canonical" href="https://adept-test-task.d9911.org/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Companies List: a street of companies and their people" />
+    <meta property="og:description" content="10,000 companies as a street where every lit window is a person at work." />
+    <meta property="og:url" content="https://adept-test-task.d9911.org/" />
+    <meta property="og:image" content="https://adept-test-task.d9911.org/img/social.png" />
+    <meta property="og:image:alt" content="A street of colourful houses with lit windows" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/img/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/img/icon-192x192.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Companies List",
+        "url": "https://adept-test-task.d9911.org/",
+        "description": "Two editable tables with 10,000 companies and their employees, drawn as a street where every lit window is a person at work.",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript.",
+        "inLanguage": ["en", "es", "ru", "pt", "de", "fr", "it", "ja", "zh", "ko"],
+        "isAccessibleForFree": true
+      }
+    </script>
+    <style>
+      /* Skeleton: seen while the scripts load, and always when this file is opened without a build. React replaces it. */
+      body {
+        margin: 0;
+      }
+      .skeleton {
+        --sky-1: #6cc4f5;
+        --sky-2: #d3f0ff;
+        --bone: #1b1f4a;
+        --land: #eaf1ff;
+        --way: #2b2f63;
+        min-height: 100vh;
+        overflow: hidden;
+        background: var(--land);
+      }
+      [data-theme='night'] .skeleton {
+        --sky-1: #15123f;
+        --sky-2: #6a3f93;
+        --bone: #f6f3ff;
+        --land: #1b1848;
+        --way: #0e0c2c;
+      }
+      .skeleton i {
+        display: block;
+        border-radius: 8px;
+        background: var(--bone);
+        opacity: 0.14;
+      }
+      .skeleton__sky {
+        padding: 7rem clamp(1rem, 4vw, 4rem) 0;
+        background: linear-gradient(var(--sky-1), var(--sky-2));
+      }
+      .skeleton__houses {
+        display: flex;
+        gap: 3rem;
+        align-items: flex-end;
+        height: 24rem;
+        margin-top: 2rem;
+        overflow: hidden;
+      }
+      .skeleton__houses b {
+        flex: none;
+        width: 8rem;
+        border: 14px solid var(--wall);
+        border-width: 16px 14px 46px;
+        background: repeating-linear-gradient(90deg, transparent 0 14px, var(--wall) 14px 23px), repeating-linear-gradient(var(--wall) 0 8px, #fff3b0 8px 24px);
+      }
+      .skeleton__road {
+        height: 3.5rem;
+        background: var(--way);
+      }
+      .skeleton__tables {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 32rem), 1fr));
+        gap: 1rem 3.5rem;
+        padding: 3rem clamp(1rem, 4vw, 4rem);
+      }
+      .skeleton__tables i {
+        height: 2rem;
+      }
+    </style>
+    <script>
+      try {
+        const saved = localStorage.getItem('theme');
+        document.documentElement.dataset.theme = saved ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'day');
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <div id="root">
+      <div class="skeleton" aria-hidden="true">
+        <div class="skeleton__sky">
+          <i style="width: min(34rem, 80%); height: 4rem"></i>
+          <i style="width: min(26rem, 60%); height: 4rem; margin-top: 1rem"></i>
+          <div class="skeleton__houses">
+            <b style="--wall: #12a58c; height: 9rem"></b>
+            <b style="--wall: #ff86b6; height: 17rem"></b>
+            <b style="--wall: #ffb81f; height: 22rem"></b>
+            <b style="--wall: #6257e8; height: 14rem"></b>
+            <b style="--wall: #ff6a4d; height: 20rem"></b>
+            <b style="--wall: #ffb81f; height: 11rem"></b>
+            <b style="--wall: #12a58c; height: 18rem"></b>
+            <b style="--wall: #ff86b6; height: 13rem"></b>
+          </div>
+        </div>
+        <div class="skeleton__road"></div>
+        <div class="skeleton__tables"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+
+    <!-- source-preview:start. Development note by the author. vite.config.js removes this block, so neither the dev server nor the build shows it. -->
+    <style>
+      .preview {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        padding: 1rem;
+        overflow: auto;
+        background: rgb(20 18 63 / 0.2);
+        font:
+          1rem/1.5 system-ui,
+          sans-serif;
+      }
+      .preview__box {
+        box-sizing: border-box;
+        width: min(32rem, 100%);
+        padding: 2rem;
+        border-radius: 1.25rem;
+        background: #fff;
+        color: #1b1f4a;
+      }
+      .preview h1 {
+        margin: 0 0 0.75rem;
+        font-size: 1.625rem;
+        line-height: 1.2;
+      }
+      .preview p {
+        margin: 0 0 1rem;
+      }
+      .preview pre {
+        margin: 0 0 1rem;
+        padding: 1rem 1.25rem;
+        overflow-x: auto;
+        border-radius: 0.75rem;
+        background: #1b1f4a;
+        color: #ffe27a;
+        font-size: 1rem;
+      }
+      .preview a {
+        color: #4a3fe0;
+      }
+      .preview p:last-child {
+        margin: 0;
+      }
+    </style>
+    <aside class="preview">
+      <div class="preview__box">
+        <h1>This is a preview, not the built site</h1>
+        <p>
+          You opened the source file of Companies List. The real page is made of React modules and has to be built first. With Node.js 22.12 or later, run in
+          the project folder:
+        </p>
+        <pre>
+npm ci
+npm run dev</pre
+        >
+        <p>
+          Then open the address from the terminal, usually <a href="http://localhost:5173/">localhost:5173</a>. To see the result right now,
+          <a href="docs/demo.mp4">watch the video</a>.
+        </p>
+        <p>
+          Development code by <a href="https://d9911.org/">Denis Gutsuliak</a>,
+          <a href="https://github.com/d9911/adept-test-task#readme">documentation on GitHub</a>.
+        </p>
+      </div>
+    </aside>
+    <!-- source-preview:end -->
+    <noscript>This page needs JavaScript.</noscript>
+    <script type="module" src="/src/app/main.jsx"></script>
+  </body>
+</html>

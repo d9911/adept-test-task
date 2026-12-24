@@ -1,0 +1,24 @@
+.street { position: relative; }
+.street__road { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; scroll-behavior: smooth; }
+.street__road::-webkit-scrollbar { display: none; }
+.street__line { position: relative; background: linear-gradient(var(--road), var(--road)) bottom / 100% 3.5rem no-repeat; height: 27rem; }
+.house { position: absolute; bottom: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; padding: 0; border: 0; background: none; color: var(--on-road); cursor: pointer; }
+.house__name { display: -webkit-box; z-index: 1; flex: none; width: 100%; height: 3.5rem; padding: 0.5rem 0.75rem 0; overflow: hidden; background: var(--road); font-size: 0.8125rem; font-weight: 500; line-height: 1.25; text-align: center; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.house--selected .house__name { color: var(--lit); font-weight: 700; }
+.building { display: block; flex: none; transform-origin: 50% 100%; transition: transform 0.25s cubic-bezier(0.3, 1.8, 0.5, 1); }
+.house:hover .building { transform: scaleY(1.035); }
+.house--selected .building { transform: scale(1.06); }
+.house--rising .building { animation: rise 0.7s cubic-bezier(0.3, 1.5, 0.5, 1) calc(var(--turn) * 70ms) backwards; }
+.building__wall { fill: var(--wall); }
+.building__roof { fill: color-mix(in srgb, var(--wall) 72%, var(--outline)); }
+.building__shade { fill: var(--outline); opacity: 0.12; }
+.building__window { fill: color-mix(in srgb, var(--wall) 62%, var(--outline)); }
+.building__window--lit { fill: var(--window); }
+.building__shop { fill: var(--shop); }
+.building__awning { fill: var(--awning); }
+.building__door { fill: var(--outline); }
+.street__walk { position: absolute; bottom: 5rem; display: grid; place-items: center; width: 3rem; height: 3rem; padding: 0; border: 0; border-radius: 50%; background: var(--ink); color: var(--ground); cursor: pointer; }
+.street__walk svg { width: 1.5rem; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.street__walk--back { left: 1rem; }
+.street__walk--on { right: 1rem; }
+@keyframes rise { from { transform: translateY(105%); } }
